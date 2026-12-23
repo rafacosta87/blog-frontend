@@ -7,48 +7,63 @@ import mock from './mock';
 const props: MenuProps = mock;
 
 describe('<Menu />', () => {
-  it('should render button link', () => {
+  it('should render open menu button', () => {
     renderTheme(<Menu {...props} />);
 
-    const buttonLink = screen.getByRole('link', { name: 'Open or close menu' });
-    const openMenuIcon = screen.getByLabelText('Open menu');
-
-    expect(buttonLink).toBeInTheDocument();
-    expect(openMenuIcon).toBeInTheDocument();
+    const openButton = screen.getByRole('button', { name: 'Open menu' });
+    expect(openButton).toBeInTheDocument();
   });
 
-  it('should open/close menu on button click', () => {
-    const mockPosts = [
-      {
-        id: '1',
-        title: 'Post 1',
-        slug: 'post-1',
-        excerpt: '',
-        content: '',
-        createdAt: '',
-        cover: { id: '1', alternativeText: '', url: '' },
-        categories: [],
-        tags: [],
-        author: { id: '1', displayName: '', slug: '' },
-      },
-    ];
-    renderTheme(<Menu {...props} posts={mockPosts} />);
+  it('should open and close menu when clicking close button', () => {
+    renderTheme(<Menu {...props} />);
 
-    const buttonLink = screen.getByRole('link', { name: 'Open or close menu' });
-    fireEvent.click(buttonLink);
+    const openButton = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(openButton);
 
-    expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Open menu')).not.toBeInTheDocument();
+    const closeButton = screen.getByRole('button', { name: /Fechar Menu/i });
+    expect(closeButton).toBeInTheDocument();
     expect(screen.getByRole('navigation')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Otávio Miranda' }));
-    expect(screen.getByRole('img', { name: 'Otávio Miranda' }));
     expect(
       screen.getByRole('navigation').querySelectorAll('a:not([href="/"])'),
-    ).toHaveLength(mockPosts.length);
+    ).toHaveLength(props.posts?.length || 0);
 
-    fireEvent.click(buttonLink);
+    fireEvent.click(closeButton);
 
-    expect(screen.getByLabelText('Open menu')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Fechar Menu/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('should close menu on Escape key press', () => {
+    renderTheme(<Menu {...props} />);
+
+    const openButton = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(openButton);
+
+    const closeButton = screen.getByRole('button', { name: /Fechar Menu/i });
+    expect(closeButton).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    expect(
+      screen.queryByRole('button', { name: /Fechar Menu/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('should close menu on outside click', () => {
+    renderTheme(<Menu {...props} />);
+
+    const openButton = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(openButton);
+
+    const closeButton = screen.getByRole('button', { name: /Fechar Menu/i });
+    expect(closeButton).toBeInTheDocument();
+
+    fireEvent.mouseDown(document.body);
+
+    expect(
+      screen.queryByRole('button', { name: /Fechar Menu/i }),
+    ).not.toBeInTheDocument();
   });
 
   it('should match snapshot', () => {

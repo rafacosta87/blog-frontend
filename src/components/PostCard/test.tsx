@@ -1,35 +1,34 @@
-/* eslint-disable prettier/prettier */
 import { screen } from '@testing-library/react';
 import { renderTheme } from '../../styles/render-theme';
-import { PostCard, PostCardProps } from '.';
-
+import { PostCard } from '.';
 import mock from './mock';
 
-const props: PostCardProps = mock;
-
 describe('<PostCard />', () => {
-  it('should render a heading, cover and excerpt', () => {
-    renderTheme(<PostCard {...props} />);
+  it('should render heading, cover, excerpt and links correctly', () => {
+    renderTheme(<PostCard {...mock} />);
 
+    // 1. Valida se o título (h2) está presente
     expect(
       screen.getByRole('heading', { name: mock.title }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: mock.title })).toBeInTheDocument();
+
+    // 2. Valida a imagem de capa e seu atributo src
+    const coverImg = screen.getByRole('img', { name: mock.title });
+    expect(coverImg).toBeInTheDocument();
+    expect(coverImg).toHaveAttribute('src', mock.cover.url);
+
+    // 3. Valida o resumo (excerpt)
     expect(screen.getByText(mock.excerpt)).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('link', { name: mock.title })[0],
-    ).toHaveAttribute('href', `/post/${mock.slug}`);
-  });
 
-  it('should render a post', () => {
-    renderTheme(<PostCard {...props} />);
-
-    expect(screen.getAllByRole('link')).toHaveLength(2);
-    expect(screen.getByRole('img')).toHaveAttribute('src', `https://res.cloudinary.com/dlizakp2a/image/upload/v1614698965/Ubuntu_gel_by_Midge_Mantissa_Sinnaeve_7caea7ddb4.jpg`);
+    // 4. Valida se exatamente 2 links apontam para a URL do post (imagem e título)
+    const links = screen.getAllByRole('link', { name: mock.title });
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute('href', `/post/${mock.slug}`);
+    expect(links[1]).toHaveAttribute('href', `/post/${mock.slug}`);
   });
 
   it('should match snapshot', () => {
-    const { container } = renderTheme(<PostCard {...props} />);
+    const { container } = renderTheme(<PostCard {...mock} />);
     expect(container).toMatchSnapshot();
   });
 });

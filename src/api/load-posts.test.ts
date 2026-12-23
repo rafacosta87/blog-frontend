@@ -1,33 +1,12 @@
-import { defaultLoadPostsVariables, loadPosts } from './load-posts';
+import { loadPosts } from './load-posts';
 import * as restModule from './rest';
-
+import { data } from './dados.json';
+//explicar linhas 36 e 37
 jest.mock('./rest');
 
 describe('load-posts', () => {
-  const mockSetting = {
-    id: '1',
-    blogName: 'Test Blog',
-    blogDescription: 'Description',
-    text: 'Footer text',
-    logo: '/uploads/logo.jpg',
-    menuLinks: [],
-  };
-
-  const mockPosts = [
-    {
-      id: 1,
-      title: 'Post 1',
-      slug: 'post-1',
-      excerpt: 'Excerpt 1',
-      content: 'Content 1',
-      allowComments: true,
-      createdAt: '2023-01-01',
-      cover: '/uploads/cover.jpg',
-      author: { id: 1, name: 'Author', slug: 'author' },
-      categories: [{ id: 1, name: 'Category', slug: 'category' }],
-      tags: [{ id: 1, displayName: 'Tag', slug: 'tag' }],
-    },
-  ];
+  const mockSetting = data.setting;
+  const mockPosts = data.posts;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -43,24 +22,42 @@ describe('load-posts', () => {
     const result = await loadPosts();
 
     expect(restModule.fetchJson).toHaveBeenCalledWith('/settings');
-    expect(restModule.fetchJson).toHaveBeenCalledWith(
-      '/posts?start=0&limit=6',
-    );
-    expect(result.posts).toHaveLength(1);
-    expect(result.posts[0].title).toBe('Post 1');
+    expect(restModule.fetchJson).toHaveBeenCalledWith('/posts?start=0&limit=6');
+    expect(result.posts).toHaveLength(mockPosts.length);
+    expect(result.posts[0].title).toBe(mockPosts[0].title);
   });
 
   it('should fetch single post when postSlug is provided', async () => {
+    const targetPost = mockPosts[0];
+
     (restModule.fetchJson as jest.Mock).mockImplementation((path) => {
       if (path === '/settings') return Promise.resolve(mockSetting);
-      if (path === '/posts/post-1') return Promise.resolve(mockPosts[0]);
+      if (path === `/posts/${targetPost.slug}`)
+        return Promise.resolve(targetPost);
       return Promise.resolve({});
     });
 
-    const result = await loadPosts({ postSlug: 'post-1' });
+    const result = await loadPosts({ postSlug: targetPost.slug });
 
-    expect(restModule.fetchJson).toHaveBeenCalledWith('/posts/post-1');
+    expect(restModule.fetchJson).toHaveBeenCalledWith(
+      `/posts/${targetPost.slug}`,
+    );
     expect(result.posts).toHaveLength(1);
-    expect(result.posts[0].slug).toBe('post-1');
+    expect(result.posts[0].slug).toBe(targetPost.slug);
+  });
+
+  it('should fetch posts with postSearch parameter', async () => {
+    (restModule.fetchJson as jest.Mock).mockImplementation((path) => {
+      if (path === '/settings') return Promise.resolve(mockSetting);
+      if (path.includes('_q=react')) return Promise.resolve(mockPosts);
+      return Promise.resolve({});
+    });
+
+    const result = await loadPosts({ postSearch: 'react' });
+
+    expect(restModule.fetchJson).toHaveBeenCalledWith(
+      '/posts?_q=react&start=0&limit=6',
+    );
+    expect(result.posts).toHaveLength(mockPosts.length);
   });
 });

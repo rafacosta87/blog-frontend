@@ -36,12 +36,13 @@ describe('<LogoLink />', () => {
 
   it('should render a link with target _blank', () => {
     renderTheme(<LogoLink link="/target" text="Olá mundo" newTab={true} />);
-    expect(
-      screen.getByRole('heading', { name: 'Olá mundo' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Olá mundo' })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
   });
 
-  it('should render render internal link with text only', () => {
+  it('should render internal link with text only', () => {
     renderTheme(<LogoLink link="/target" text="Olá mundo" />);
     expect(
       screen.getByRole('heading', { name: 'Olá mundo' }),

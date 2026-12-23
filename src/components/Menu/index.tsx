@@ -35,7 +35,7 @@ export const Menu = ({ blogName, logo, posts = [] }: MenuProps) => {
         !menuRef.current.contains(event.target as Node)
       ) {
         const isClickOnOpenButton = (event.target as HTMLElement).closest(
-          '[aria-label="Open or close menu"]',
+          '[aria-label="Open menu"]',
         );
         if (!isClickOnOpenButton) {
           setMenuVisible(false);
@@ -58,12 +58,11 @@ export const Menu = ({ blogName, logo, posts = [] }: MenuProps) => {
     <>
       <Styled.OpenClose
         menuVisible={menuVisible}
-        href="#"
-        aria-label="Open or close menu"
-        title="Open or close menu"
+        aria-label="Open menu"
+        title="Open menu"
         onClick={handleOpenCloseMenu}
       >
-        {!menuVisible && <MenuIcon aria-label="Open menu" />}
+        {!menuVisible && <MenuIcon />}
       </Styled.OpenClose>
 
       <Styled.Wrapper

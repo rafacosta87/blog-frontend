@@ -3,13 +3,16 @@ import { ToggleTheme } from '.';
 
 export default {
   title: 'ToggleTheme',
+  backgrounds: {
+    default: '',
+  },
   component: ToggleTheme,
 } as Meta;
 
-export const Template: Story = (args) => {
+export const Template: Story = () => {
   return (
     <div>
-      <ToggleTheme {...args} />
+      <ToggleTheme />
     </div>
   );
 };

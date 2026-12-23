@@ -13,17 +13,9 @@ export default {
 } as Meta<PostTagsProps>;
 
 export const Template: Story<PostTagsProps> = (args) => {
-  return (
-    <div style={{ padding: '0 2.4rem' }}>
-      <PostTags {...args} />
-    </div>
-  );
+  return <PostTags {...args} />;
 };
 
 export const NoTags: Story<PostTagsProps> = (args) => {
-  return (
-    <div style={{ padding: '0 2.4rem' }}>
-      <PostTags {...args} tags={undefined} />
-    </div>
-  );
+  return <PostTags {...args} tags={undefined} />;
 };

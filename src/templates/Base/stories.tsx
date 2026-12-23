@@ -12,13 +12,13 @@ export default {
     backgrounds: {
       default: '',
     },
+    nextRouter: {
+      pathname: '/',
+      query: { q: '' },
+    },
   },
 } as Meta<BaseTemplateProps>;
 
 export const Template: Story<BaseTemplateProps> = (args) => {
-  return (
-    <div>
-      <BaseTemplate {...args} />
-    </div>
-  );
+  return <BaseTemplate {...args} />;
 };

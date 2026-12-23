@@ -57,20 +57,19 @@ export const Logo = styled.div`
   `}
 `;
 
-export const OpenClose = styled.a<MenuBehaviorProps>`
+export const OpenClose = styled.button<MenuBehaviorProps>`
   ${({ theme, menuVisible }) => css`
     position: fixed;
     top: 1rem;
     left: 1rem;
     color: ${theme.colors.white};
     background: ${theme.colors.primary};
+    cursor: pointer;
     z-index: 2;
     width: 3rem;
     height: 3rem;
     transition: all 300ms ease-in-out;
-    display: ${menuVisible
-      ? 'none'
-      : 'flex'}; /* Se o menu abrir, o botão some completamente */
+    display: ${menuVisible ? 'none' : 'flex'};
     align-items: center;
     justify-content: center;
     border-radius: 0.4rem;

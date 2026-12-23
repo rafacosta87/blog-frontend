@@ -9,14 +9,6 @@ export default {
     children: 'MenuLink',
     link: 'https://www.google.com.br/',
   },
-  argTypes: {
-    children: { type: 'string' },
-  },
-  parameters: {
-    backgrounds: {
-      default: 'light',
-    },
-  },
 } as Meta;
 
 export const Template: Story<MenuLinkProps> = (args) => {

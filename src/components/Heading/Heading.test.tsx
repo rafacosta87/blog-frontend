@@ -77,10 +77,15 @@ describe('<Heading />', () => {
   });
 
   it('should render correct heading element', () => {
-    const { container } = renderTheme(<Heading as="h6">texto</Heading>);
-    screen.getByRole('heading', { name: 'texto' });
-    const h6 = container.querySelector('h6');
+    renderTheme(<Heading as="h6">texto</Heading>);
 
-    expect(h6.tagName.toLowerCase()).toBe('h6');
+    expect(
+      screen.getByRole('heading', { level: 6, name: 'texto' }),
+    ).toBeInTheDocument();
+  });
+
+  it('should match snapshot', () => {
+    const { container } = renderTheme(<Heading>texto</Heading>);
+    expect(container).toMatchSnapshot();
   });
 });

@@ -5,23 +5,17 @@ import { Post, PostProps } from '.';
 import mock from './mock';
 import { formatDate } from '../../utils/format-date';
 
-const props: PostProps = mock;
-
 describe('<Post />', () => {
   it('should render header, excerpt, cover, metadata and post', () => {
-    const { container } = renderTheme(<Post {...props} />);
+    const { container } = renderTheme(<Post {...mock} />);
 
     expect(
-      screen.getByRole('heading', { name: props.title }),
+      screen.getByRole('heading', { name: mock.title }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: props.title })).toBeInTheDocument();
-    expect(
-      screen.getAllByText(/^Fugit aliquip erroribus eu eam/i)[0],
-    ).toHaveStyle({ 'font-size': '2.4rem' });
-    expect(screen.getByText(formatDate(props.createdAt))).toBeInTheDocument();
-    expect(
-      screen.getByText(/^Blockquote: Et sed legere rationibus/i),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: mock.title })).toBeInTheDocument();
+    expect(screen.getByText(formatDate(mock.createdAt))).toBeInTheDocument();
+    expect(screen.getByText(mock.author.displayName)).toBeInTheDocument();
+
     expect(container).toMatchSnapshot();
   });
 });

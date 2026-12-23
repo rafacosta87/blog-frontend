@@ -15,6 +15,7 @@ export const Container = styled.a<
       height: 15rem;
       border-radius: 50%;
       background: white;
+      object-fit: cover;
     }
   `}
 `;

@@ -12,6 +12,10 @@ export default {
     backgrounds: {
       default: '',
     },
+    nextRouter: {
+      pathname: '/',
+      query: { q: '' },
+    },
   },
 } as Meta<PostsTemplateProps>;
 
@@ -21,4 +25,8 @@ export const Template: Story<PostsTemplateProps> = (args) => {
       <PostsTemplate {...args} />
     </div>
   );
+};
+
+export const NoPosts: Story<PostsTemplateProps> = (args) => {
+  return <PostsTemplate {...args} posts={[]} />;
 };

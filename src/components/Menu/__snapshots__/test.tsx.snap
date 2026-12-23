@@ -27,12 +27,38 @@ exports[`<Menu /> should match snapshot 1`] = `
   height: 15rem;
   border-radius: 50%;
   background: white;
+  object-fit: cover;
 }
 
 .c6 {
   color: #000000;
   line-height: 1.2;
   font-size: 2.4rem;
+}
+
+.c8 {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  width: 100%;
+  color: #FFFFFF;
+  -webkit-text-decoration: none;
+  text-decoration: none;
+  padding: 1rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  -webkit-transition: all 200ms ease-in-out;
+  transition: all 200ms ease-in-out;
+}
+
+.c8:hover {
+  background: rgba(255,255,255,0.15);
 }
 
 .c2 {
@@ -92,6 +118,7 @@ exports[`<Menu /> should match snapshot 1`] = `
   left: 1rem;
   color: #FFFFFF;
   background: #000000;
+  cursor: pointer;
   z-index: 2;
   width: 3rem;
   height: 3rem;
@@ -112,7 +139,7 @@ exports[`<Menu /> should match snapshot 1`] = `
   border-radius: 0.4rem;
 }
 
-.c8 {
+.c9 {
   background: transparent;
   border: none;
   cursor: pointer;
@@ -128,13 +155,13 @@ exports[`<Menu /> should match snapshot 1`] = `
   transition: all 200ms ease-in-out;
 }
 
-.c8 svg {
+.c9 svg {
   width: 2rem;
   height: 2rem;
   margin-right: 1rem;
 }
 
-.c8:hover {
+.c9:hover {
   background: rgba(255,255,255,0.15);
 }
 
@@ -145,15 +172,13 @@ exports[`<Menu /> should match snapshot 1`] = `
 }
 
 <div>
-  <a
-    aria-label="Open or close menu"
+  <button
+    aria-label="Open menu"
     class="c0"
-    href="#"
-    title="Open or close menu"
+    title="Open menu"
   >
     <svg
       aria-hidden="true"
-      aria-label="Open menu"
       class="c1"
       fill="currentColor"
       focusable="false"
@@ -164,7 +189,7 @@ exports[`<Menu /> should match snapshot 1`] = `
         d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"
       />
     </svg>
-  </a>
+  </button>
   <div
     aria-hidden="true"
     class="c2"
@@ -185,13 +210,31 @@ exports[`<Menu /> should match snapshot 1`] = `
           >
             <img
               alt="Otávio Miranda"
-              src="/assets/images/otavio-miranda.png"
+              src="https://res.cloudinary.com/dlizakp2a/image/upload/v1614698965/Ubuntu_gel_by_Midge_Mantissa_Sinnaeve_7caea7ddb4.jpg"
             />
           </a>
         </h1>
       </div>
-      <button
+      <a
         class="c8"
+        href="/post/vis-nobis-veritus-maluisset-id-nonumy-adversarium"
+      >
+        Vis nobis veritus maluisset id, nonumy adversarium
+      </a>
+      <a
+        class="c8"
+        href="/post/sea-array-destructuring-dicat-fabulas-consetetur"
+      >
+        Sea Array Destructuring dicat fabulas consetetur 
+      </a>
+      <a
+        class="c8"
+        href="/post/quod-oblique-mei-ne-cetero-delicatissimi-sea"
+      >
+        Quod oblique mei ne, cetero delicatissimi sea
+      </a>
+      <button
+        class="c9"
       >
         <svg
           aria-hidden="true"

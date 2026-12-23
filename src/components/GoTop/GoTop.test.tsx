@@ -1,12 +1,25 @@
-import { screen } from '@testing-library/react';
+import { screen, fireEvent, act } from '@testing-library/react';
 import { renderTheme } from '../../styles/render-theme';
 import { GoTop } from '.';
 
 describe('<GoTop />', () => {
-  it('should render a go to top button', () => {
+  it('should not render go to top button when scrollY <= 300', () => {
+    Object.defineProperty(window, 'scrollY', { value: 0, writable: true });
+    renderTheme(<GoTop />);
+
+    expect(
+      screen.queryByRole('link', { name: 'Go to top' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('should render a go to top button when scrollY > 300', () => {
     Object.defineProperty(window, 'scrollY', { value: 500, writable: true });
     const { container } = renderTheme(<GoTop />);
-    window.dispatchEvent(new Event('scroll'));
+
+    act(() => {
+      fireEvent.scroll(window);
+    });
+
     expect(screen.getByRole('link', { name: 'Go to top' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Go to top' })).toHaveAttribute(
       'href',

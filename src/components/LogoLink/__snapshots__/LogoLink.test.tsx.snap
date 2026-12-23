@@ -21,6 +21,7 @@ exports[`<LogoLink /> should match snapshot 1`] = `
   height: 15rem;
   border-radius: 50%;
   background: white;
+  object-fit: cover;
 }
 
 .c0 {

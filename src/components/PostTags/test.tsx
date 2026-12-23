@@ -14,14 +14,13 @@ describe('<PostTags />', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
-  it('should should match snapshot', () => {
-    const { container } = renderTheme(<PostTags {...props} />);
-
-    expect(container).toMatchSnapshot();
+  it('should not render anything when tags are empty or undefined', () => {
+    const { container } = renderTheme(<PostTags tags={[]} />);
+    expect(container.firstChild).toBeNull();
   });
 
-  it('should should match snapshot with no tags', () => {
-    const { container } = renderTheme(<PostTags {...props} tags={undefined} />);
+  it('should should match snapshot', () => {
+    const { container } = renderTheme(<PostTags {...props} />);
 
     expect(container).toMatchSnapshot();
   });

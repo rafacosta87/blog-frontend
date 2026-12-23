@@ -16,7 +16,7 @@ exports[`<PostTags /> should should match snapshot 1`] = `
 }
 
 .c0 span::after {
-  content: ', ';
+  content: ',';
 }
 
 .c0 span:last-child::after {
@@ -40,7 +40,7 @@ exports[`<PostTags /> should should match snapshot 1`] = `
   <p
     class="c0"
   >
-    tags:
+    Tags:
     <span>
       <a
         href="/tag/use-effect"
@@ -58,5 +58,3 @@ exports[`<PostTags /> should should match snapshot 1`] = `
   </p>
 </div>
 `;
-
-exports[`<PostTags /> should should match snapshot with no tags 1`] = `<div />`;

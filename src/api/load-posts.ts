@@ -28,7 +28,17 @@ export const defaultLoadPostsVariables: LoadPostsVariables = {
 };
 
 // Função auxiliar para formatar caminhos de imagens em um objeto BlogImage esperado pelos componentes React
-const formatCoverImage = (coverPath?: string, id = '1'): BlogImage => {
+const formatCoverImage = (cover?: any, id = '1'): BlogImage => {
+  if (!cover) {
+    return {
+      id: String(id),
+      alternativeText: 'Cover Image',
+      url: '',
+    };
+  }
+
+  const coverPath = typeof cover === 'string' ? cover : cover.url || '';
+
   if (!coverPath) {
     return {
       id: String(id),
@@ -36,6 +46,7 @@ const formatCoverImage = (coverPath?: string, id = '1'): BlogImage => {
       url: '',
     };
   }
+
   const fullUrl = coverPath.startsWith('http')
     ? coverPath
     : getApiUploadsUrl(coverPath);

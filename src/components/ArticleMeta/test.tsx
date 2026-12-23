@@ -1,26 +1,24 @@
 import { screen } from '@testing-library/react';
 import { renderTheme } from '../../styles/render-theme';
-import { ArticleMeta, ArticleMetaProps } from '.';
+import { ArticleMeta } from '.';
 
 import mock from './mock';
 
-const props: ArticleMetaProps = mock;
+const props = mock;
 
 describe('<ArticleMeta />', () => {
   it('should render author and category links', () => {
     renderTheme(<ArticleMeta {...props} />);
 
     expect(
-      screen.getByRole('link', { name: 'Otávio Miranda' }),
-    ).toHaveAttribute('href', '/author/otavio-miranda');
-    expect(screen.getByRole('link', { name: 'Tech' })).toHaveAttribute(
-      'href',
-      '/category/tech',
-    );
-    expect(screen.getByRole('link', { name: 'JS' })).toHaveAttribute(
-      'href',
-      '/category/javascript',
-    );
+      screen.getByRole('link', { name: props.author.displayName }),
+    ).toHaveAttribute('href', `/author/${props.author.slug}`);
+    expect(
+      screen.getByRole('link', { name: props.categories[0].displayName }),
+    ).toHaveAttribute('href', `/category/${props.categories[0].slug}`);
+    expect(
+      screen.getByRole('link', { name: props.categories[1].displayName }),
+    ).toHaveAttribute('href', `/category/${props.categories[1].slug}`);
   });
 
   it('should format date', () => {

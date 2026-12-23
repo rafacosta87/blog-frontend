@@ -13,7 +13,7 @@ export const PostTags = ({ tags = [] }: PostTagsProps) => {
 
   return (
     <Styled.Wrapper>
-      tags:
+      Tags:
       {tags.map((tag) => {
         return (
           <span key={tag.id}>
